@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noite Vip Lounge - Lounge & Show</title>
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- React, ReactDOM, Babel for JSX -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Framer Motion (Global) -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        pink: {
+                            500: '#ff2fb3',
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                @apply bg-[#0d0d0d] text-white;
+            }
+        }
+        .selection-pink::selection {
+            background-color: #ff2fb3;
+            color: white;
+        }
+    </style>
+</head>
+<body class="selection-pink">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion, AnimatePresence } = window.Motion || window.framerMotion || { motion: { div: 'div', p: 'p', h2: 'h2', h3: 'h3', section: 'section' }, AnimatePresence: React.Fragment };
+
+        // Simple Lucide Icon Component for Standalone
+        const Icon = ({ name, className }) => {
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [name]);
+            return <i data-lucide={name} className={className}></i>;
+        };
+
+        function App() {
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+            const events = [
+                {
+                    title: "Sexta Sensual",
+                    description: "Shows especiais e DJ convidado para começar o final de semana com energia.",
+                    icon: "music",
+                    day: "Sexta-feira"
+                },
+                {
+                    title: "Sábado Premium",
+                    description: "Noite com performances exclusivas e promoções imperdíveis no bar.",
+                    icon: "star",
+                    day: "Sábado"
+                },
+                {
+                    title: "Noite VIP",
+                    description: "Área reservada, bebidas especiais e atendimento diferenciado para quem busca exclusividade.",
+                    icon: "chevron-right",
+                    day: "Domingo"
+                }
+            ];
+
+            const galleryImages = [
+                "https://images.unsplash.com/photo-1514525253361-bee8718a340b?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800"
+            ];
+
+            return (
+                <div className="min-h-screen">
+                    {/* Header & Navigation */}
+                    <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center h-20">
+                                <div className="flex items-center">
+                                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tighter text-pink-500 italic">
+                                        NOITE VIP <span className="text-white not-italic font-light">LOUNGE</span>
+                                    </h1>
+                                </div>
+                                
+                                {/* Desktop Nav */}
+                                <nav className="hidden md:flex space-x-8">
+                                    {['Sobre', 'Eventos', 'Galeria', 'Contato'].map((item) => (
+                                        <a 
+                                            key={item}
+                                            href={`#${item.toLowerCase()}`}
+                                            className="text-sm font-medium hover:text-pink-500 transition-colors uppercase tracking-widest"
+                                        >
+                                            {item}
+                                        </a>
+                                    ))}
+                                </nav>
+
+                                {/* Mobile Menu Button */}
+                                <div className="md:hidden">
+                                    <button 
+                                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                                        className="p-2 text-white hover:text-pink-500 transition-colors"
+                                    >
+                                        <Icon name={isMenuOpen ? "x" : "menu"} className="w-7 h-7" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Mobile Nav */}
+                        <AnimatePresence>
+                            {isMenuOpen && (
+                                <motion.div 
+                                    initial={{ opacity: 0, y: -20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    className="md:hidden bg-black border-b border-white/10 px-4 pt-2 pb-6 space-y-4"
+                                >
+                                    {['Sobre', 'Eventos', 'Galeria', 'Contato'].map((item) => (
+                                        <a 
+                                            key={item}
+                                            href={`#${item.toLowerCase()}`}
+                                            onClick={() => setIsMenuOpen(false)}
+                                            className="block text-lg font-medium hover:text-pink-500 transition-colors"
+                                        >
+                                            {item}
+                                        </a>
+                                    ))}
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </header>
+
+                    {/* Hero Section */}
+                    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+                        <div className="absolute inset-0 z-0">
+                            <img 
+                                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=1920" 
+                                alt="Nightclub atmosphere"
+                                className="w-full h-full object-cover opacity-40"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#0d0d0d]"></div>
+                        </div>
+
+                        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                            <motion.p 
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.2 }}
+                                className="text-pink-500 font-bold tracking-[0.3em] uppercase mb-4 text-sm sm:text-base"
+                            >
+                                Entretenimento Exclusivo
+                            </motion.p>
+                            <motion.h2 
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.8 }}
+                                className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter mb-8 leading-none uppercase"
+                            >
+                                AS NOITES MAIS <br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">
+                                    ANIMADAS
+                                </span>
+                            </motion.h2>
+                            <motion.p 
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.5 }}
+                                className="text-gray-400 text-lg sm:text-xl mb-10 max-w-2xl mx-auto font-light"
+                            >
+                                O ponto de encontro mais sofisticado de Morro do Chapéu. Shows ao vivo, DJs e o melhor bar da região.
+                            </motion.p>
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.7 }}
+                            >
+                                <a 
+                                    href="#eventos" 
+                                    className="inline-flex items-center px-8 py-4 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-full transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(219,39,119,0.4)]"
+                                >
+                                    VER PROGRAMAÇÃO
+                                    <Icon name="chevron-right" className="ml-2 w-5 h-5" />
+                                </a>
+                            </motion.div>
+                        </div>
+
+                        {/* Scroll Indicator */}
+                        <motion.div 
+                            animate={{ y: [0, 10, 0] }}
+                            transition={{ repeat: Infinity, duration: 2 }}
+                            className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/30"
+                        >
+                            <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+                                <div className="w-1 h-2 bg-white/30 rounded-full"></div>
+                            </div>
+                        </motion.div>
+                    </section>
+
+                    {/* Sobre Section */}
+                    <section id="sobre" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                        <div className="grid md:grid-cols-2 gap-16 items-center">
+                            <motion.div
+                                initial={{ opacity: 0, x: -50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                            >
+                                <h2 className="text-pink-500 font-bold tracking-widest uppercase mb-4 text-sm">Nossa História</h2>
+                                <h3 className="text-4xl sm:text-5xl font-bold mb-6 tracking-tight">O Lounge que Redefiniu a Noite</h3>
+                                <p className="text-gray-400 text-lg leading-relaxed mb-8">
+                                    A Noite Vip Lounge é um espaço de entretenimento noturno localizado em Morro do Chapéu - BA. 
+                                    Nascemos com o propósito de oferecer uma experiência sensorial completa, unindo música de qualidade, 
+                                    atendimento premium e um ambiente projetado para os momentos mais memoráveis.
+                                </p>
+                                
+                                <div className="mb-8 p-6 bg-pink-500/10 border border-pink-500/20 rounded-2xl">
+                                    <h4 className="text-pink-500 font-bold uppercase tracking-widest text-xs mb-3">Promoção Bem à Vista</h4>
+                                    <p className="text-white font-medium italic">
+                                        "Presença confirmada das nossas estrelas: <span className="text-pink-400">Bruno, Eleilson e Kelvis</span>. Venha conferir!"
+                                    </p>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-8">
+                                    <div>
+                                        <h4 className="text-3xl font-bold text-white mb-1">18+</h4>
+                                        <p className="text-gray-500 text-sm uppercase tracking-wider">Público Adulto</p>
+                                    </div>
+                                    <div>
+                                        <h4 className="text-3xl font-bold text-white mb-1">VIP</h4>
+                                        <p className="text-gray-500 text-sm uppercase tracking-wider">Áreas Exclusivas</p>
+                                    </div>
+                                </div>
+                            </motion.div>
+                            <motion.div 
+                                initial={{ opacity: 0, x: 50 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                className="relative"
+                            >
+                                <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=800" 
+                                        alt="Lounge Interior"
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+                                <div className="absolute -bottom-6 -left-6 bg-pink-600 p-8 rounded-2xl hidden sm:block">
+                                    <Icon name="music" className="w-12 h-12 text-white" />
+                                </div>
+                            </motion.div>
+                        </div>
+                    </section>
+
+                    {/* Eventos Section */}
+                    <section id="eventos" className="py-24 bg-[#111]">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <h2 className="text-pink-500 font-bold tracking-widest uppercase mb-4 text-sm">Programação</h2>
+                                <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">Eventos da Semana</h3>
+                            </div>
+
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {events.map((event, index) => (
+                                    <motion.div
+                                        key={index}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: index * 0.1 }}
+                                        className="group bg-[#1a1a1a] p-8 rounded-2xl border border-white/5 hover:border-pink-500/30 transition-all hover:-translate-y-2"
+                                    >
+                                        <div className="mb-6 p-4 bg-pink-500/10 rounded-xl w-fit group-hover:bg-pink-500/20 transition-colors">
+                                            <Icon name={event.icon} className="w-6 h-6 text-pink-500" />
+                                        </div>
+                                        <p className="text-pink-500 text-xs font-bold uppercase tracking-widest mb-2">{event.day}</p>
+                                        <h4 className="text-2xl font-bold mb-4">{event.title}</h4>
+                                        <p className="text-gray-500 leading-relaxed">
+                                            {event.description}
+                                        </p>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Galeria Section */}
+                    <section id="galeria" className="py-24">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                                <div>
+                                    <h2 className="text-pink-500 font-bold tracking-widest uppercase mb-4 text-sm">Visual</h2>
+                                    <h3 className="text-4xl sm:text-5xl font-bold tracking-tight">Galeria de Fotos</h3>
+                                </div>
+                                <p className="text-gray-500 max-w-md">
+                                    Explore o ambiente, o palco e os melhores momentos capturados em nossas noites exclusivas.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                {galleryImages.map((img, index) => (
+                                    <motion.div
+                                        key={index}
+                                        initial={{ opacity: 0, scale: 0.9 }}
+                                        whileInView={{ opacity: 1, scale: 1 }}
+                                        viewport={{ once: true }}
+                                        transition={{ delay: index * 0.05 }}
+                                        className="aspect-square rounded-xl overflow-hidden cursor-pointer group"
+                                    >
+                                        <img 
+                                            src={img} 
+                                            alt={`Gallery ${index}`}
+                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        />
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contato Section */}
+                    <section id="contato" className="py-24 bg-gradient-to-b from-[#111] to-black">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="grid lg:grid-cols-2 gap-16">
+                                <div>
+                                    <h2 className="text-pink-500 font-bold tracking-widest uppercase mb-4 text-sm">Conecte-se</h2>
+                                    <h3 className="text-4xl sm:text-5xl font-bold mb-8 tracking-tight">Estamos te esperando</h3>
+                                    
+                                    <div className="space-y-8">
+                                        <div className="flex items-start gap-6">
+                                            <div className="p-4 bg-white/5 rounded-xl">
+                                                <Icon name="map-pin" className="w-6 h-6 text-pink-500" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-lg font-bold mb-1">Localização</h4>
+                                                <p className="text-gray-500">Morro do Chapéu - Bahia, Brasil</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-start gap-6">
+                                            <div className="p-4 bg-white/5 rounded-xl">
+                                                <Icon name="clock" className="w-6 h-6 text-pink-500" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-lg font-bold mb-1">Funcionamento</h4>
+                                                <p className="text-gray-500">Quinta a Domingo - 21h às 04h</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-start gap-6">
+                                            <div className="p-4 bg-white/5 rounded-xl">
+                                                <Icon name="phone" className="w-6 h-6 text-pink-500" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-lg font-bold mb-1">WhatsApp</h4>
+                                                <p className="text-gray-500">(00) 00000-0000</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-12 flex gap-4">
+                                        <a href="#" className="p-4 bg-white/5 hover:bg-pink-500/20 rounded-full transition-colors">
+                                            <Icon name="instagram" className="w-6 h-6" />
+                                        </a>
+                                        <a href="#" className="p-4 bg-white/5 hover:bg-pink-500/20 rounded-full transition-colors">
+                                            <Icon name="calendar" className="w-6 h-6" />
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <motion.div 
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    className="bg-[#1a1a1a] p-10 rounded-3xl border border-white/5"
+                                >
+                                    <h4 className="text-2xl font-bold mb-6">Reserve sua Mesa</h4>
+                                    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                                        <div className="grid sm:grid-cols-2 gap-4">
+                                            <input 
+                                                type="text" 
+                                                placeholder="Seu Nome" 
+                                                className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors"
+                                            />
+                                            <input 
+                                                type="tel" 
+                                                placeholder="WhatsApp" 
+                                                className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors"
+                                            />
+                                        </div>
+                                        <select className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors text-gray-400">
+                                            <option>Selecione o Evento</option>
+                                            <option>Sexta Sensual</option>
+                                            <option>Sábado Premium</option>
+                                            <option>Noite VIP</option>
+                                        </select>
+                                        <textarea 
+                                            placeholder="Mensagem adicional" 
+                                            rows="4"
+                                            className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors"
+                                        ></textarea>
+                                        <button className="w-full py-4 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-pink-600/20">
+                                            ENVIAR SOLICITAÇÃO
+                                        </button>
+                                    </form>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-12 border-t border-white/5 px-4">
+                        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                            <div className="text-center md:text-left">
+                                <h1 className="text-xl font-bold tracking-tighter text-pink-500 italic mb-2">
+                                    NOITE VIP <span className="text-white not-italic font-light">LOUNGE</span>
+                                </h1>
+                                <p className="text-gray-600 text-sm">© 2026 Noite Vip Lounge. Todos os direitos reservados.</p>
+                            </div>
+                            
+                            <div className="flex flex-col items-center md:items-end gap-4">
+                                <div className="px-4 py-1 border border-pink-500/30 rounded-full text-[10px] font-bold text-pink-500 tracking-widest uppercase">
+                                    Proibido para menores de 18 anos
+                                </div>
+                                <p className="text-gray-600 text-xs">Desenvolvido com sofisticação em Morro do Chapéu - BA</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
